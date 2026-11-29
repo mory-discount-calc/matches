@@ -381,7 +381,7 @@
     h += evs.map(card).join('');
     if (!evs.length && !lv.length) h = '<div class="msg">' + esc(state.err ? t('err') : (state.upd ? t('none') : '')) + '</div>';
     else if (state.err) h = '<div class="msg">' + esc(t('err')) + '</div>' + h;
-    $('list').innerHTML = h;
+    var lst = $('list'); if (lst._h !== h) { lst._h = h; lst.innerHTML = h; }
     $('stat').textContent = state.upd ? t('upd') + ' ' + parts(state.upd).hour + ':' + parts(state.upd).minute + ':' + String(state.upd.getSeconds()).padStart(2, '0') : '';
   }
   function setLang(l) {
