@@ -1,7 +1,7 @@
 /* Matches — service worker
    Bump CACHE when index.html changes.
    Pages: cache first (opens instantly), refreshed in the background; the new version shows on the next open. */
-const CACHE = 'matches-v10';
+const CACHE = 'matches-v11';
 const PREFIX = 'matches-';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
