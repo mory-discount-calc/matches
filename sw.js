@@ -1,7 +1,8 @@
 /* Matches — service worker
    Bump CACHE when index.html changes.
    Pages: cache first (opens instantly), refreshed in the background; the new version shows on the next open. */
-const CACHE = 'matches-v12';
+const CACHE = 'matches-v13';
+const IMG = 'matchesimg-v1';
 const PREFIX = 'matches-';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
@@ -23,7 +24,20 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  // Team logos (ESPN / Wikipedia): keep a copy on the device so they show at once.
+  if (url.origin !== self.location.origin) {
+    if (request.destination === 'image' && /(^|\.)(espncdn\.com|wikimedia\.org)$/.test(url.hostname)) {
+      event.respondWith(
+        caches.open(IMG).then((cache) => cache.match(request).then((hit) => hit || fetch(request).then((response) => {
+          if (response && (response.ok || response.type === 'opaque')) {
+            cache.put(request, response.clone()).then(() => cache.keys()).then((ks) => { if (ks.length > 250) return cache.delete(ks[0]); }).catch(() => {});
+          }
+          return response;
+        })))
+      );
+    }
+    return;
+  }
 
   // Pages: serve the saved copy at once, then refresh it in the background.
   if (request.mode === 'navigate') {
