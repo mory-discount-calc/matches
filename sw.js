@@ -1,6 +1,6 @@
 /* Matches — service worker
    Bump CACHE when index.html changes. */
-const CACHE = 'matches-v7';
+const CACHE = 'matches-v8';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
