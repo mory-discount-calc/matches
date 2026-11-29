@@ -96,6 +96,7 @@
   .sw[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
   .closing { color: var(--ink-2); margin: 16px 0 0; text-align: center; }
 </style>
+<style>html{background:var(--page)}html.pre body{visibility:hidden}</style><script>document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},1500)</script>
 </head>
 <body>
 <div class="wrap">
@@ -417,6 +418,7 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});
 })();
 </script>
+<script>document.documentElement.classList.remove('pre')</script>
 </body>
 </html>
 
