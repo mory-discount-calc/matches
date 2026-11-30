@@ -29,7 +29,7 @@
 </script>
 <style>
   :root { --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink-2:#585254; --teal:#73a89a; --hairline:#eae9ea; --on:#fff; --acct:#73a89a; }
-  :root[data-theme="dark"] { --sand:#221c1f; --page:#171315; --ink:#f2ece9; --ink-2:#b0a7aa; --teal:#8ec4b5; --hairline:#3a3236; --on:#fff; --acct:#8ec4b5; }
+  :root[data-theme="dark"] { --sand:#141414; --page:#0a0a0a; --ink:#f2ece9; --ink-2:#b0b0b0; --teal:#8ec4b5; --hairline:#262626; --on:#fff; --acct:#8ec4b5; }
   :root[data-accent="red"] { --teal:#d64545; --on:#fff; --acct:#c23a3a; }
   :root[data-accent="black"] { --teal:#1e1e1e; --on:#fff; --acct:#1e1e1e; }
   :root[data-accent="gray"] { --teal:#6f6f73; --on:#fff; --acct:#5f5f63; }
@@ -97,7 +97,7 @@
   .sw[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
   .closing { color: var(--ink-2); margin: 16px 0 0; text-align: center; }
 </style>
-<style>html{background:var(--page)}html.pre body{visibility:hidden}</style><script>(function(){var d=document.documentElement.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#171315':'#f4efec')})();if(document.documentElement.getAttribute('lang')==='en'){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},1500)}</script>
+<style>html{background:var(--page)}html.pre body{visibility:hidden}</style><script>(function(){var d=document.documentElement.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0a0a0a':'#f4efec')})();if(document.documentElement.getAttribute('lang')==='en'){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},1500)}</script>
 </head>
 <body>
 <div class="wrap">
@@ -396,7 +396,7 @@
   function setTheme(d) {
     D.setAttribute('data-theme', d ? 'dark' : 'light'); sv('theme', d ? 'dark' : 'light');
     $('theme-light').setAttribute('aria-pressed', !d); $('theme-dark').setAttribute('aria-pressed', d);
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#171315' : '#f4efec');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#0a0a0a' : '#f4efec');
   }
   var ACC = { green: ['#73a89a', 'أخضر', 'Green'], red: ['#d64545', 'أحمر', 'Red'], black: ['#1e1e1e', 'أسود', 'Black'], gray: ['#6f6f73', 'رمادي', 'Gray'], yellow: ['#f5b800', 'أصفر', 'Yellow'] };
   function setAccent(a) {
